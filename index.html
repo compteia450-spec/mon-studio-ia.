@@ -1,69 +1,79 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MON STUDIO IA</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #10101c;
-      color: white;
-      text-align: center;
-    }
-    header {
-      padding: 25px;
-      background: #19192b;
-    }
-    h1 { color: #a78bfa; }
-    main {
-      max-width: 600px;
-      margin: 40px auto;
-      padding: 20px;
-    }
-    .outil {
-      background: #202039;
-      padding: 22px;
-      margin: 15px 0;
-      border-radius: 15px;
-    }
-    button {
-      background: #8b5cf6;
-      color: white;
-      border: 0;
-      padding: 13px 22px;
-      border-radius: 8px;
-      font-size: 16px;
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b16">
+  <title>Mon Studio IA — Création intelligente</title>
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header>
-    <h1>MON STUDIO IA ✨</h1>
-    <p>Ton espace de création avec l'intelligence artificielle</p>
-  </header>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>MON STUDIO <b>IA</b></span></a>
+      <div class="side-label">ESPACE CRÉATIF</div>
+      <button class="nav-item active" data-view="create"><span>✧</span> Créer</button>
+      <button class="nav-item" data-view="gallery"><span>▦</span> Ma galerie</button>
+      <button class="nav-item" data-view="history"><span>◷</span> Historique</button>
+      <div class="side-label second">OUTILS IA</div>
+      <button class="nav-item tool-link" data-type="image"><span>▧</span> Générateur d'images</button>
+      <button class="nav-item tool-link" data-type="video"><span>▶</span> Générateur de vidéos</button>
+      <button class="nav-item tool-link" data-type="voice"><span>♫</span> Générateur de voix</button>
+      <div class="sidebar-bottom">
+        <div class="upgrade-card"><div class="spark">✦</div><b>Libère ta créativité</b><p>Connecte tes modèles IA pour commencer à créer.</p><button id="learnMore">Découvrir</button></div>
+        <div class="profile"><div class="avatar">S</div><div><b>Mon espace</b><small>Version de démarrage</small></div><span class="dots">•••</span></div>
+      </div>
+    </aside>
 
-  <main>
-    <h2>Bienvenue dans ton studio</h2>
-    <div class="outil">
-      <h3>🎨 Création d'images</h3>
-      <p>Prépare tes idées de portraits et d'images IA.</p>
-    </div>
-    <div class="outil">
-      <h3>🎬 Création de vidéos</h3>
-      <p>Prépare tes projets vidéo avec l'IA.</p>
-    </div>
-    <div class="outil">
-      <h3>🎙️ Voix et audio</h3>
-      <p>Prépare tes textes pour les voix off.</p>
-    </div>
-    <div class="outil">
-      <h3>📁 Analyse de vidéos</h3>
-      <p>Organise tes vidéos et leurs explications.</p>
-    </div>
-    <p>MON STUDIO IA — Tous tes outils au même endroit.</p>
-  </main>
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
+        <div class="breadcrumb">Espace créatif <span>/</span> <b id="crumb">Créer</b></div>
+        <div class="top-actions"><span class="status-dot"></span><span class="status-text">Studio prêt</span><button class="help-btn" id="helpBtn">Aide</button></div>
+      </header>
+
+      <section class="content" id="createView">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span>✦</span> TON ESPACE DE CRÉATION IA</div>
+            <h1>Donne vie à<br><em>tes idées.</em></h1>
+            <p>Images, vidéos et voix : réunis tous tes outils créatifs dans un seul studio.</p>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orb-core">✦</div><div class="mini-card card-a">✧ <span>IMAGE IA</span></div><div class="mini-card card-b">▶ <span>VIDÉO IA</span></div><div class="mini-card card-c">♫ <span>VOIX IA</span></div></div>
+        </div>
+
+        <div class="section-heading"><div><h2>Que veux-tu créer aujourd'hui ?</h2><p>Choisis un outil pour commencer.</p></div><span class="small-tag">3 OUTILS DISPONIBLES</span></div>
+        <div class="tool-grid">
+          <button class="tool-card selected" data-card-type="image"><span class="tool-icon purple">▧</span><span class="tool-arrow">↗</span><h3>Images & portraits</h3><p>Crée des portraits, personnages, affiches et images à partir d'un texte.</p><span class="tool-foot">EXPLORER <b>→</b></span></button>
+          <button class="tool-card" data-card-type="video"><span class="tool-icon blue">▶</span><span class="tool-arrow">↗</span><h3>Vidéos IA</h3><p>Imagine des scènes et transforme tes descriptions en vidéos.</p><span class="tool-foot">EXPLORER <b>→</b></span></button>
+          <button class="tool-card" data-card-type="voice"><span class="tool-icon orange">♫</span><span class="tool-arrow">↗</span><h3>Voix & narration</h3><p>Prépare des narrations, dialogues et voix pour tes créations.</p><span class="tool-foot">EXPLORER <b>→</b></span></button>
+        </div>
+
+        <section class="creator-panel">
+          <div class="panel-title"><div><span class="eyebrow">ATELIER IA</span><h2 id="creatorTitle">Créer une image</h2></div><span class="demo-pill">MODE DÉMO</span></div>
+          <div class="type-tabs">
+            <button class="type-tab active" data-type="image">▧ Image</button>
+            <button class="type-tab" data-type="video">▶ Vidéo</button>
+            <button class="type-tab" data-type="voice">♫ Voix</button>
+          </div>
+          <label for="prompt">Décris ce que tu souhaites créer</label>
+          <textarea id="prompt" rows="4" placeholder="Exemple : Portrait cinématographique d'un jeune explorateur dans une forêt tropicale, lumière dorée, style réaliste..."></textarea>
+          <div class="creator-options">
+            <div class="field"><label for="model">Modèle IA</label><select id="model"><option value="À connecter">Sélectionner un modèle (à connecter)</option><option>Google Gemini — à connecter</option><option>Autre fournisseur — à connecter</option></select></div>
+            <div class="field"><label for="format">Format souhaité</label><select id="format"><option>Automatique</option><option>Portrait 9:16</option><option>Carré 1:1</option><option>Paysage 16:9</option></select></div>
+          </div>
+          <div class="submit-row"><span class="secure-note">⌑ Tes créations seront enregistrées ici après activation.</span><button class="generate-btn" id="generateBtn"><span>✦</span> Préparer ma création</button></div>
+          <div class="result-box" id="resultBox" aria-live="polite" hidden></div>
+        </section>
+        <div class="bottom-note"><span>✦</span><div><b>Un studio, plusieurs possibilités.</b><p>Les connecteurs IA seront ajoutés étape par étape. Les générations réelles ne sont pas encore activées dans cette version.</p></div></div>
+      </section>
+
+      <section class="content alternate-view" id="galleryView" hidden><div class="page-title"><span class="eyebrow">TON ESPACE PERSONNEL</span><h1>Ma galerie</h1><p>Retrouve ici tes images, vidéos et créations vocales.</p></div><div class="empty-state"><div class="empty-icon">▦</div><h2>Ta galerie est prête</h2><p>Tes créations apparaîtront ici lorsque les fournisseurs IA et le stockage seront connectés.</p><button class="primary-btn backCreate">Commencer une création</button></div></section>
+      <section class="content alternate-view" id="historyView" hidden><div class="page-title"><span class="eyebrow">ACTIVITÉ</span><h1>Historique</h1><p>Consulte les demandes envoyées depuis ton studio.</p></div><div class="empty-state"><div class="empty-icon">◷</div><h2>Aucune activité pour le moment</h2><p>Ton historique se remplira au fur et à mesure de tes créations.</p><button class="primary-btn backCreate">Créer maintenant</button></div></section>
+      <footer>© 2026 Mon Studio IA <span>Créativité · Intelligence · Possibilités</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
 </body>
 </html>
