@@ -3,82 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MON STUDIO IA</title>
+<meta name="theme-color" content="#101522">
+<title>MON STUDIO IA — Creative Studio</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
-header{padding:25px 18px;background:#151d35;text-align:center}
-h1{color:#a78bfa;margin:0}
-header p{color:#cbd5e1}
-main{max-width:850px;margin:auto;padding:22px}
-h2{color:#c4b5fd}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:#18233d;border:1px solid #34415f;padding:20px;border-radius:15px}
-.card h3{color:#c4b5fd}
-textarea,input,select{width:100%;padding:13px;margin:8px 0;background:#0b1020;color:white;border:1px solid #53617e;border-radius:8px}
-button{background:#8b5cf6;color:white;border:0;padding:13px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
-button:hover{background:#7c3aed}
-#result{margin-top:15px;color:#86efac}
-footer{text-align:center;color:#94a3b8;padding:25px}
+:root{--bg:#0c111b;--panel:#151d2b;--panel2:#1b2637;--line:#2b384b;--muted:#9aa8ba;--text:#eef3fb;--cyan:#53c9ee;--purple:#9b75ff;--pink:#d36bdb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,Arial,sans-serif;min-height:100vh}button,select,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{min-height:100vh;display:grid;grid-template-columns:76px 1fr}.sidebar{background:#101722;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 7px}.brandmark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:grid;place-items:center;font-size:23px;font-weight:900;margin-bottom:18px}.sidebtn{width:60px;min-height:66px;border:0;background:transparent;color:var(--muted);border-radius:11px;font-size:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}.sidebtn span{font-size:21px}.sidebtn.active,.sidebtn:hover{background:#202b40;color:#fff}.workspace{min-width:0}.topbar{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 22px;gap:26px;background:#111925}.brand{font-weight:800;letter-spacing:.4px;white-space:nowrap}.brand small{color:var(--muted);font-weight:500}.tabs{display:flex;gap:8px;height:100%;align-items:center;overflow:auto}.tab{height:100%;border:0;border-bottom:2px solid transparent;background:none;color:var(--muted);padding:0 14px;white-space:nowrap}.tab.active{color:white;border-color:var(--purple);background:linear-gradient(0deg,#8b5cf622,transparent)}.topright{margin-left:auto;color:var(--muted)}.content{padding:18px;display:grid;grid-template-columns:minmax(300px,1fr) 310px 170px;gap:14px;min-height:calc(100vh - 66px)}.stage{min-width:0;display:flex;flex-direction:column;gap:14px}.stagehead{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}.preview{background:#111a27;border:1px solid var(--line);border-radius:13px;min-height:390px;flex:1;display:grid;place-items:center;position:relative;overflow:hidden}.previewinner{text-align:center;color:var(--muted);max-width:330px;padding:24px}.previewicon{font-size:58px;margin-bottom:12px;filter:drop-shadow(0 5px 18px #8b5cf655)}.preview h2{font-size:17px;color:#e5eaf3;margin:0 0 8px}.preview p{line-height:1.6;margin:0}.promptbar{display:flex;gap:10px;align-items:center;padding:10px;background:#172233;border:1px solid #3c5068;border-radius:13px;box-shadow:0 0 0 1px #9b75ff22}.promptbar textarea{resize:vertical;min-height:54px;max-height:130px;flex:1;background:transparent;border:0;outline:0;color:white;padding:9px}.send{border:0;border-radius:10px;width:44px;height:44px;background:linear-gradient(135deg,var(--cyan),var(--purple));font-size:20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:15px;min-width:0}.paneltitle{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;letter-spacing:.5px;margin-bottom:15px}.modegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.mode{background:#1b2637;border:1px solid var(--line);padding:12px 7px;border-radius:9px;color:var(--muted);font-size:11px}.mode strong{display:block;font-size:19px;margin-bottom:6px}.mode.active{border-color:var(--purple);color:#fff;background:#342854}.field{margin:15px 0}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:8px}.field select,.field input{width:100%;background:#101925;color:#e8edf5;border:1px solid var(--line);border-radius:8px;padding:10px}.styles{display:flex;flex-wrap:wrap;gap:7px}.tag{border:1px solid var(--line);background:#1b2637;color:#b9c5d5;border-radius:7px;padding:7px 9px;font-size:10px}.tag.active{border-color:var(--purple);background:#352855;color:#fff}.generate{width:100%;border:0;border-radius:9px;padding:13px;background:linear-gradient(100deg,#36b9e8,#9b65ed);font-weight:800;margin-top:10px}.controls{font-size:12px}.ratio{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.ratio button{background:#1b2637;border:1px solid var(--line);padding:10px 4px;border-radius:8px;color:var(--muted)}.ratio button.active{border-color:var(--purple);color:white;background:#342854}.hint{color:var(--muted);font-size:11px;line-height:1.5}.toast{display:none;margin-top:10px;padding:10px;border-radius:8px;background:#33284b;color:#e9ddff;font-size:12px}.history{display:none}.history.show{display:block}.mobilelabel{display:none}
+@media(max-width:1100px){.content{grid-template-columns:minmax(250px,1fr) 290px}.controls{display:none}}
+@media(max-width:720px){.app{grid-template-columns:56px 1fr}.sidebar{padding:10px 3px}.sidebtn{width:48px;font-size:9px}.topbar{height:auto;min-height:60px;padding:10px;gap:12px;flex-wrap:wrap}.brand{font-size:12px}.tabs{order:3;width:100%;height:42px}.tab{padding:0 10px;font-size:11px}.content{padding:10px;grid-template-columns:1fr}.preview{min-height:280px}.panel{order:2}.stage{order:1}.controls{display:block;order:3}.topright{display:none}}
 </style>
 </head>
 <body>
-<header>
-<h1>✨ MON STUDIO IA</h1>
-<p>Ton univers de création avec l'intelligence artificielle</p>
+<div class="app">
+<aside class="sidebar">
+<div class="brandmark">M</div>
+<button class="sidebtn active" data-side="prompts"><span>▤</span>Prompts</button>
+<button class="sidebtn" data-side="styles"><span>✧</span>Styles</button>
+<button class="sidebtn" data-side="filters"><span>◈</span>Filtres</button>
+<button class="sidebtn" data-side="upload"><span>▧</span>Image de<br>référence</button>
+</aside>
+<div class="workspace">
+<header class="topbar">
+<div class="brand">✦ MON STUDIO IA <small> · Creative Studio</small></div>
+<nav class="tabs">
+<button class="tab active" data-tab="image">▧ Image Studio</button>
+<button class="tab" data-tab="video">▣ Video Creator</button>
+<button class="tab" data-tab="canvas">✎ Canvas Editor</button>
+<button class="tab" data-tab="history">◷ History</button>
+</nav>
+<div class="topright">◉ &nbsp; ? &nbsp; ●</div>
 </header>
-
-<main>
-<h2>Bienvenue dans ton studio</h2>
-<p>Imagine, crée et organise tes projets au même endroit.</p>
-
-<div class="grid">
-<div class="card">
-<h3>🎨 Images et portraits</h3>
-<p>Prépare tes créations et tes portraits IA.</p>
+<main class="content">
+<section class="stage">
+<div class="stagehead"><span id="stageTitle">＋ Main Generation</span><span id="formatLabel">3:4 · Studio</span></div>
+<div class="preview" id="preview">
+<div class="previewinner"><div class="previewicon">✧</div><h2>Votre espace de création</h2><p>Décrivez votre idée dans le champ en bas, choisissez vos réglages, puis lancez votre création.</p></div>
 </div>
-<div class="card">
-<h3>🎬 Générateur vidéo</h3>
-<p>Prépare tes idées de vidéos à partir de textes.</p>
+<div class="promptbar">
+<textarea id="prompt" placeholder="Décrivez votre idée : un aigle majestueux qui vole au-dessus des montagnes..."></textarea>
+<button class="send" id="sendBtn" aria-label="Préparer">➤</button>
 </div>
-<div class="card">
-<h3>🎙️ Voix IA</h3>
-<p>Prépare tes textes pour tes voix off.</p>
-</div>
-<div class="card">
-<h3>📁 Analyse vidéo</h3>
-<p>Importe une vidéo pour préparer son analyse.</p>
-<input type="file" id="video" accept="video/*">
-</div>
-</div>
-
-<section class="card" style="margin-top:20px">
-<h2>Mon espace de création</h2>
-<textarea id="prompt" rows="5" placeholder="Décris ton idée ici..."></textarea>
-<select id="type">
-<option>Image IA</option>
-<option>Vidéo IA</option>
-<option>Voix off</option>
-<option>Analyse vidéo</option>
-</select>
-<button onclick="prepare()">Préparer ma création</button>
-<p id="result"></p>
+<div class="toast" id="toast"></div>
 </section>
+<section class="panel">
+<div class="paneltitle"><span id="generatorTitle">▧ IMAGE GENERATOR</span><span>•••</span></div>
+<div class="modegrid" id="modeGrid">
+<button class="mode active"><strong>▧</strong>Créer une image</button>
+<button class="mode"><strong>▣</strong>Image vers image</button>
+<button class="mode"><strong>✎</strong>Peindre / Modifier</button>
+<button class="mode"><strong>⛶</strong>Étendre le cadre</button>
+</div>
+<div class="field"><label>GÉNÉRATIONS MULTIPLES</label><div class="styles"><button class="tag active">1 résultat</button><button class="tag">2 résultats</button><button class="tag">4 résultats</button></div></div>
+<div class="field"><label>STYLE ARTISTIQUE</label><div class="styles" id="styleTags"><button class="tag active">Photorealiste</button><button class="tag">Cinématique</button><button class="tag">3D Render</button><button class="tag">Digital Art</button><button class="tag">Illustration</button></div></div>
+<div class="field"><label>MODÈLE IA</label><select id="model"><option>Modèle compatible (à connecter)</option><option>Hugging Face — selon disponibilité</option><option>Autre fournisseur API</option></select></div>
+<div class="field"><label>FORMAT</label><select id="ratioSelect"><option value="3:4">Portrait 3:4</option><option value="1:1">Carré 1:1</option><option value="16:9">Paysage 16:9</option><option value="9:16">Vertical 9:16</option><option value="4:5">Portrait 4:5</option></select></div>
+<button class="generate" id="generateBtn">GÉNÉRER UNE IMAGE</button>
+<p class="hint">La génération réelle sera disponible lorsque le fournisseur IA et sa clé sécurisée seront configurés.</p>
+</section>
+<aside class="panel controls">
+<div class="paneltitle">IMAGE CONTROLS</div>
+<div class="field"><label>Aspect Ratio</label><div class="ratio"><button class="active" data-ratio="3:4">▯<br>3:4</button><button data-ratio="16:9">▱<br>16:9</button><button data-ratio="1:1">□<br>1:1</button><button data-ratio="9:16">▯<br>9:16</button></div></div>
+<div class="field"><label>Style Tags</label><div class="styles"><button class="tag active">Photorealiste</button><button class="tag">Cinematic</button><button class="tag">3D Render</button><button class="tag">Digital Art</button></div></div>
+<div class="field"><label>Nombre de résultats</label><select><option>1</option><option>2</option><option>4</option></select></div>
+<div class="field"><label>Guidance Scale</label><input type="range" min="1" max="20" value="7"></div>
+<p class="hint">Les options s'adaptent au mode sélectionné.</p>
+</aside>
 </main>
-
-<footer>© 2026 MON STUDIO IA — Tous droits réservés.</footer>
-
+</div>
+</div>
 <script>
-function prepare(){
- const prompt=document.getElementById("prompt").value.trim();
- const type=document.getElementById("type").value;
- const result=document.getElementById("result");
- if(!prompt){
-  result.textContent="Écris d'abord ton idée.";
-  return;
- }
- result.textContent="Ton projet "+type+" est préparé. La connexion au moteur IA sera ajoutée prochainement.";
-}
+const tabs=[...document.querySelectorAll('.tab')], title=document.getElementById('generatorTitle'), btn=document.getElementById('generateBtn'), prompt=document.getElementById('prompt'), toast=document.getElementById('toast');
+let current='image';
+const config={image:['▧ IMAGE GENERATOR','GÉNÉRER UNE IMAGE','Image Studio','Décrivez l’image à créer...'],video:['▣ VIDEO CREATOR','CONTINUER VERS LE PAIEMENT','Video Creator','Décrivez la vidéo que vous souhaitez créer...'],canvas:['✎ CANVAS EDITOR','OUVRIR L’ÉDITEUR','Canvas Editor','Décrivez les modifications souhaitées...'],history:['◷ HISTORY','VOIR L’HISTORIQUE','History','Rechercher dans vos créations...']};
+tabs.forEach(t=>t.addEventListener('click',()=>{current=t.dataset.tab;tabs.forEach(x=>x.classList.toggle('active',x===t));title.textContent=config[current][0];btn.textContent=config[current][1];document.getElementById('stageTitle').textContent='＋ '+config[current][2];prompt.placeholder=config[current][3];document.getElementById('formatLabel').textContent=current==='video'?'Vidéo · Réglages':'3:4 · Studio';}));
+document.querySelectorAll('.sidebtn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.sidebtn').forEach(x=>x.classList.toggle('active',x===b));toast.style.display='block';toast.textContent=b.dataset.side==='upload'?'Import de référence : sélectionnez une image dans le module de création.': 'Section '+b.textContent.trim()+' sélectionnée.';}));
+document.querySelectorAll('.styles .tag').forEach(b=>b.addEventListener('click',()=>{const group=b.parentElement;group.querySelectorAll('.tag').forEach(x=>x.classList.toggle('active',x===b));}));
+function prepare(){const text=prompt.value.trim();if(!text){toast.textContent='Écrivez d’abord votre idée.';toast.style.display='block';return;}if(current==='video'){toast.textContent='Paiement requis avant la génération vidéo. Le paiement réel doit être connecté et confirmé par le serveur.';}else{toast.textContent='Votre demande est prête. Le moteur IA correspondant doit être connecté pour produire le résultat.';}toast.style.display='block';}
+btn.addEventListener('click',prepare);document.getElementById('sendBtn').addEventListener('click',prepare);
+document.getElementById('ratioSelect').addEventListener('change',e=>{document.getElementById('formatLabel').textContent=e.target.value+' · Studio';document.querySelectorAll('[data-ratio]').forEach(b=>b.classList.toggle('active',b.dataset.ratio===e.target.value));});
+document.querySelectorAll('[data-ratio]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('ratioSelect').value=b.dataset.ratio;document.getElementById('formatLabel').textContent=b.dataset.ratio+' · Studio';document.querySelectorAll('[data-ratio]').forEach(x=>x.classList.toggle('active',x===b));}));
 </script>
 </body>
 </html>
