@@ -1,11 +1,8 @@
-import express from "express";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+const express = require("express");
+const path = require("node:path");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 app.disable("x-powered-by");
 app.use(express.json({ limit: "1mb" }));
@@ -20,5 +17,5 @@ app.get("*", (_req, res) => {
 });
 
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(`MON STUDIO IA listening on port ${PORT}`);
+  console.log("MON STUDIO IA listening on port " + PORT);
 });
