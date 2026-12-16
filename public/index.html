@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MON STUDIO IA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{padding:25px 18px;background:#151d35;text-align:center}
+h1{color:#a78bfa;margin:0}
+header p{color:#cbd5e1}
+main{max-width:850px;margin:auto;padding:22px}
+h2{color:#c4b5fd}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:#18233d;border:1px solid #34415f;padding:20px;border-radius:15px}
+.card h3{color:#c4b5fd}
+textarea,input,select{width:100%;padding:13px;margin:8px 0;background:#0b1020;color:white;border:1px solid #53617e;border-radius:8px}
+button{background:#8b5cf6;color:white;border:0;padding:13px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
+button:hover{background:#7c3aed}
+#result{margin-top:15px;color:#86efac}
+footer{text-align:center;color:#94a3b8;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>✨ MON STUDIO IA</h1>
+<p>Ton univers de création avec l'intelligence artificielle</p>
+</header>
+
+<main>
+<h2>Bienvenue dans ton studio</h2>
+<p>Imagine, crée et organise tes projets au même endroit.</p>
+
+<div class="grid">
+<div class="card">
+<h3>🎨 Images et portraits</h3>
+<p>Prépare tes créations et tes portraits IA.</p>
+</div>
+<div class="card">
+<h3>🎬 Générateur vidéo</h3>
+<p>Prépare tes idées de vidéos à partir de textes.</p>
+</div>
+<div class="card">
+<h3>🎙️ Voix IA</h3>
+<p>Prépare tes textes pour tes voix off.</p>
+</div>
+<div class="card">
+<h3>📁 Analyse vidéo</h3>
+<p>Importe une vidéo pour préparer son analyse.</p>
+<input type="file" id="video" accept="video/*">
+</div>
+</div>
+
+<section class="card" style="margin-top:20px">
+<h2>Mon espace de création</h2>
+<textarea id="prompt" rows="5" placeholder="Décris ton idée ici..."></textarea>
+<select id="type">
+<option>Image IA</option>
+<option>Vidéo IA</option>
+<option>Voix off</option>
+<option>Analyse vidéo</option>
+</select>
+<button onclick="prepare()">Préparer ma création</button>
+<p id="result"></p>
+</section>
+</main>
+
+<footer>© 2026 MON STUDIO IA — Tous droits réservés.</footer>
+
+<script>
+function prepare(){
+ const prompt=document.getElementById("prompt").value.trim();
+ const type=document.getElementById("type").value;
+ const result=document.getElementById("result");
+ if(!prompt){
+  result.textContent="Écris d'abord ton idée.";
+  return;
+ }
+ result.textContent="Ton projet "+type+" est préparé. La connexion au moteur IA sera ajoutée prochainement.";
+}
+</script>
+</body>
+</html>
