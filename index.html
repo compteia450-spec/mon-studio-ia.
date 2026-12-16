@@ -73,6 +73,17 @@
       <footer>© 2026 Mon Studio IA <span>Créativité · Intelligence · Possibilités</span></footer>
     </main>
   </div>
+  <div class="payment-overlay" id="videoPaymentGate" hidden>
+    <section class="payment-modal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+      <div class="pay-icon">◆</div>
+      <span class="eyebrow">ACCÈS VIDÉO</span>
+      <h2 id="paymentTitle">Paiement requis</h2>
+      <p>La création de vidéos est réservée aux utilisateurs ayant un forfait ou des crédits vidéo actifs.</p>
+      <div class="pay-status"><strong>Paiement en préparation</strong><br>Le système de paiement sécurisé n'est pas encore connecté. Aucun paiement ne sera demandé ni prélevé pour le moment.</div>
+      <button type="button" id="paymentInfoClose">J'ai compris</button>
+      <small>Une fois le prestataire de paiement configuré, le site vérifiera la confirmation avant d'autoriser la génération.</small>
+    </section>
+  </div>
   <div class="toast" id="toast" role="status"></div>
   <script src="/app.js"></script>
 </body>
